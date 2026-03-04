@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Kiểm tra điểm</h2>
+    <input type="number" id="point" placeholder="Nhập điểm">
+    <button onclick="checkPoint()">Kiểm tra</button>
+
+    <p id="result"></p>
+    <script>
+        async function checkPoint() {
+            const point = document.getElementById("point").value
+            const res = await fetch("http://localhost:3000/check-point", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ point: point })
+            });
+            const data = await res.json();
+            document.getElementById("result").innerText = data.message;
+        }
+
+    </script>
+</body>
+
+</html>
